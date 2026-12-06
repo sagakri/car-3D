@@ -39,7 +39,7 @@ export default function App() {
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    new GLTFLoader().load("/models/car.glb", ({ scene: car }) => {
+    new GLTFLoader().load(`${import.meta.env.BASE_URL}models/car.glb`, ({ scene: car }) => {
       const box = new THREE.Box3().setFromObject(car);
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
